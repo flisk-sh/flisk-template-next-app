@@ -20,7 +20,9 @@
     "env-example-parity": "report",
     "seo-meta": "report",
     "site-files": "report",
-    "legal-pages": "report"
+    "legal-pages": "report",
+    "repeat-fix": "report",
+    "crawl-trap": "report"
   },
   "status": "experimental",
   "owner": "@odykyi",
