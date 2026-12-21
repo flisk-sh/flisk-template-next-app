@@ -10,7 +10,6 @@ concurrency:
   cancel-in-progress: true
 jobs:
   e2e:
-    # Runs this template through a real `flisk up` and Traefik (flisk-sh/flisk#1965). Bump both SHAs together.
-    uses: flisk-sh/flisk/.github/workflows/byo-template-e2e.yml@29956b8c9308f666cecdde88f2cfbf475044f965
-    with:
-      flisk-ref: 29956b8c9308f666cecdde88f2cfbf475044f965
+    # Runs this template through a real `flisk up` and Traefik. The workflow is flisk-template-vue's: the shared one in
+    # flisk-sh/flisk cannot load, and pointing at one copy keeps it from being pasted again.
+    uses: flisk-sh/flisk-template-vue/.github/workflows/byo-template-e2e.yml@f4895b5cefaaea3235e2db152002ee878ef5b627
