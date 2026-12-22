@@ -12,4 +12,4 @@ jobs:
   e2e:
     # Runs this template through a real `flisk up` and Traefik. The workflow is flisk-template-vue's: the shared one in
     # flisk-sh/flisk cannot load, and pointing at one copy keeps it from being pasted again.
-    uses: flisk-sh/flisk-template-vue/.github/workflows/byo-template-e2e.yml@f4895b5cefaaea3235e2db152002ee878ef5b627
+    uses: flisk-sh/flisk-template-vue/.github/workflows/byo-template-e2e.yml@2fe536e0278cb79cbcca8c9cd7787f053fa2c1e0
