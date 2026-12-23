@@ -1,5 +1,5 @@
 # A real create-next-app project (App Router, TypeScript, no Tailwind): the scaffolder runs at build time.
-FROM node:26-alpine@sha256:454d0b047f8c94058fee4e5c4c05c6ff84eb61989321c334cbb6f343f295a9eb
+FROM node:26-alpine@sha256:5f34ae846dc28d3666d2929d94301a3cf79ca946c36f467525ee869dfb171e33
 WORKDIR /work
 RUN npx --ignore-scripts --yes create-next-app@16.4.6 app --ts --app --no-tailwind --eslint --no-src-dir --import-alias "@/*" \
     --use-npm --yes --disable-git </dev/null
