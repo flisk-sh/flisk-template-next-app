@@ -1,36 +1,61 @@
-# create-next-app
+# Next.js starter
 
-**Stack:** a real `create-next-app` project (App Router, TypeScript, ESLint, no Tailwind, no `src/`)
+[![Deploy to Flisk Ship](https://ship.flisk.si/button.svg)](https://ship.flisk.si/?repo=flisk-sh/flisk-template-next-app)
 
-**Notes:** scaffolder runs at build time; `next dev -H 0.0.0.0 -p $PORT`. Next.js owns its server, so this is bring-your-own, not a Flisk frontend provider.
+A small Next.js app that works: a page rendered on the server, an API route and a test. React 19, TypeScript, App Router.
 
-Flisk bring-your-own template. The container contract is in [docs/byo.md](https://github.com/flisk-sh/flisk-cli/blob/main/docs/byo.md).
+## Start your own
+
+Press **Use this template** on GitHub, or copy the files without the history:
+
+```bash
+npx degit flisk-sh/flisk-template-next-app my-app
+cd my-app
+npm install
+npm run dev
+```
+
+Open http://localhost:3000. You need Node.js 22 or newer.
+
+## Where things are
+
+| File | What it is |
+| --- | --- |
+| `app/page.tsx` | the page |
+| `app/todos.tsx` | the part that runs in the browser |
+| `app/api/todos/route.ts` | the API |
+| `lib/todos.ts` | the data, kept in memory: put your database here |
+| `test/app.test.mjs` | starts the built app and uses it over HTTP |
 
 ## Check it
 
-Needs Docker. CI runs the same check on every pull request (`.github/workflows/verify.yml`): build, run with `PORT=4000`, expect HTTP 200 on `/`.
-
 ```bash
-docker build -t template . && docker run --rm -e PORT=4000 -p 4000:4000 template
+npm run lint && npm run typecheck && npm run build && npm test
 ```
 
-The Dockerfile pins the scaffolder at `npx --yes create-next-app@16.4.6`. To bump it, check the current release with `npm view create-next-app version`, update that one version and run the build above. CI rejects any `@latest` in the Dockerfile.
+## Deploy it
+
+Press **Deploy to Flisk Ship** above, or paste your repository's name at [ship.flisk.si](https://ship.flisk.si). Ship runs `npm ci`, `npm run build` and `npm start`, and gives you a public address.
+
+Any host that runs a Node app works the same way: `npm run build`, then `npm start` with `PORT` set. There is a [`Dockerfile`](Dockerfile) too.
 
 ## Use it in a Flisk project
 
-This repo already includes a [`service.json`](service.json) that registers the resource as `next-web`, so Flisk picks it up automatically when this folder is inside a Flisk project.
+[Flisk](https://github.com/flisk-sh/flisk-cli) runs several services together on your computer. This repo already includes a [`service.json`](service.json) that registers the resource as `next-web`, so Flisk picks it up when this folder is inside a Flisk project.
 
 ```bash
 # from the folder that contains this template
 flisk up
 ```
 
-To add a second copy of this template in the same Flisk project, register it under a different resource name:
+To add a second copy to the same project, give it another resource name, unique across Flisk projects that share one Docker daemon:
 
 ```bash
 flisk resource next-web-copy --type bring-your-own --stack shop --dockerfile ./Dockerfile --health-path / --yes
 ```
 
-Use a resource name that is unique across Flisk projects sharing one Docker daemon.
+After `flisk up`, open the URL printed by `flisk status` (for a web UI like this one it is the host-root URL, not `/api/next-web`). The container contract is in [docs/byo.md](https://github.com/flisk-sh/flisk-cli/blob/main/docs/byo.md).
 
-After `flisk up`, open the URL printed by `flisk status` (for a web UI like this template it is the host-root URL, not `/api/next-web`).
+## Where it comes from
+
+Started from create-next-app 16 and kept here as ordinary code, so you can read, change and deploy it. It is not an official release of that project.
