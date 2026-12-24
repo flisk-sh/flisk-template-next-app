@@ -1,11 +1,15 @@
-# A real create-next-app project (App Router, TypeScript, no Tailwind): the scaffolder runs at build time.
 FROM node:26-alpine@sha256:5f34ae846dc28d3666d2929d94301a3cf79ca946c36f467525ee869dfb171e33
-WORKDIR /work
-RUN npx --ignore-scripts --yes create-next-app@16.4.6 app --ts --app --no-tailwind --eslint --no-src-dir --import-alias "@/*" \
-    --use-npm --yes --disable-git </dev/null
-WORKDIR /work/app
-RUN chown -R node:node .
+RUN mkdir -p /work/app && chown node:node /work/app
 USER node
+WORKDIR /work/app
+COPY --chown=node:node package.json package-lock.json ./
+RUN npm ci --ignore-scripts
+# Only what the build needs, so no other file ends up in the image. A new folder needs its own line here.
+COPY --chown=node:node next.config.ts tsconfig.json ./
+COPY --chown=node:node app ./app
+COPY --chown=node:node lib ./lib
+RUN npm run build
+ENV NODE_ENV=production
 HEALTHCHECK --interval=10s --timeout=3s --start-period=10s --retries=3 CMD node -e 'fetch("http://127.0.0.1:" + (process.env.PORT || 3000) + "/", { redirect: "manual" }).then(r => process.exit(r.ok ? 0 : 1), () => process.exit(1))'
-# next dev must listen beyond loopback (-H) and on the port Flisk assigns.
-CMD ["sh", "-c", "npx next dev -H 0.0.0.0 -p ${PORT:-3000}"]
+# Listens on all interfaces and on the port Flisk assigns in PORT.
+CMD ["npm", "start"]
