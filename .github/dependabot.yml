@@ -16,3 +16,7 @@ updates:
       npm:
         patterns: ["*"]
         update-types: ["minor", "patch"]
+    ignore:
+      # typescript-eslint 8 stops on TypeScript 7, so lint fails. Remove this when it can.
+      - dependency-name: "typescript"
+        update-types: ["version-update:semver-major"]
