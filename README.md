@@ -1,6 +1,6 @@
 # Next.js starter
 
-[![Deploy to Flisk Ship](https://ship.flisk.si/button.svg)](https://ship.flisk.si/?repo=flisk-sh/flisk-template-next-app)
+[![Deploy to Flisk Ship](https://ship.flisk.si/button.svg)](https://ship.flisk.si/deploy?url=https://github.com/flisk-sh/flisk-template-next-app)
 
 A small Next.js app that works: a page rendered on the server, an API route and a test. React 19, TypeScript, App Router.
 
@@ -35,7 +35,7 @@ npm run lint && npm run typecheck && npm run build && npm test
 
 ## Deploy it
 
-Press **Deploy to Flisk Ship** above, or paste your repository's name at [ship.flisk.si](https://ship.flisk.si). Ship runs `npm ci`, `npm run build` and `npm start`, and gives you a public address.
+Press **Deploy to Flisk Ship** above: one press, and Ship signs you in with GitHub and puts this template online. For your own copy, change the repository in the button's link, or paste its name at [ship.flisk.si](https://ship.flisk.si). Ship runs `npm ci`, `npm run build` and `npm start`, and gives you a public address.
 
 Any host that runs a Node app works the same way: `npm run build`, then `npm start` with `PORT` set. There is a [`Dockerfile`](Dockerfile) too.
 
